@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Roblox</title>
+  <style>
+    /* Chia lưới tự động cho hơn 50 ảnh đẹp mắt */
+    .kho-anh {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 15px;
+      padding: 20px 0;
+    }
+    .kho-anh img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Kho Ảnh</h1>
+  <hr>
+  <a href="index.html">← Quay lại</a>
+
+  <!-- Nơi 50+ ảnh tự động hiện ra -->
+  <div id="danh-sach-anh" class="kho-anh"></div>
+
+  <script>
+    const khoAnh = document.getElementById('danh-sach-anh');
+    const tongSoAnh = 222; // Nhập tổng số ảnh bạn có
+
+    let html = '';
+    for (let i = 1; i <= tongSoAnh; i++) {
+      // Đảm bảo tên ảnh trong thư mục images là thanh-tich-1.png, thanh-tich-2.png...
+      html += `<img src="Roblox/roblox-${i}.png" alt="Roblox-${i}" loading="lazy">`;
+    }
+    khoAnh.innerHTML = html;
+  </script>
+
+</body>
+</html>
